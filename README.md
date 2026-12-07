@@ -4,33 +4,67 @@ A guardrailed payment agent on **Concordium testnet** that pays other agents and
 
 Built for the Encode Club **Concordium Trusted Agents Hackathon** (Checkpoint 2, Dec 2026).
 
+**First screen — the proof:** agent token `1968`, badge `JyP9XD4gf99MFSvGtoSGg` (badge_valid: true), a real sponsored x402 payment `d497cbfe47d79c662ee95e2855bc4a6a4e011027b48a8b97bbd0138963b514`, its on-chain audit anchor `7c0e0b08d52632f468f8cde5da5ccf912cc10f2195edd7fb3f0927ddd732a35f`. Full list in [PROOFS.md](PROOFS.md).
+
 ## How it works
 
-1. **Registered identity** — the agent is registered in the Concordium Agent Registry (CIS-8004 testnet `<12802,0>`), with an A2A Agent Card hosted at `agent-card.json` in this repo and its SHA-256 pinned on-chain. The badge (CIS-2 token address) is embedded in the card after minting.
-2. **Verify before paying** — before any payment, the agent checks the counterparty's badge through the official Agent Registry MCP: token active, card hash matches the on-chain anchor.
-3. **x402 payment with sponsored fees** — the agent calls a paid API; the server answers `402 Payment Required`; the agent signs a sponsored CCD transfer naming the facilitator as fee payer; the facilitator co-signs, submits, and the resource is released. The end user never handles fees.
-4. **Audit trail** — every payment produces an audit entry (time, payer badge, payee, amount, request hash, badge-verification result, tx hash). Entries are hash-chained and the chain head is anchored on-chain, so the log is tamper-evident and checkable on CCDScan.
-5. **Guardrails** — daily spend cap, payee allowlist, approved-ceiling payments (pay per use under a ceiling), and a kill switch. The agent refuses payments that break policy and records the refusal in the audit log.
+1. **Registered identity** — SetPay is registered in the Concordium Agent Registry (CIS-8004 testnet `<12802,0>`, token 1968). Its A2A Agent Card is hosted on GitHub Pages and its SHA-256 is pinned on-chain; the Verified by Concordium badge is embedded in the card. `check_badge` passes 14/14.
+2. **Verify before paying** — the seller's 402 response names its badge. SetPay verifies it through the official Agent Registry MCP (agent active, card hash matches the on-chain anchor) **and** checks the badge owner is the payee. A badge presented by someone else is refused.
+3. **Owner guardrails** — "approve a ceiling, pay per use": per-call ceiling 2 CCD, daily cap 50 CCD, payee allowlist, kill switch. Anything outside is refused before signing, and the refusal is audit-logged.
+4. **x402 payment, sponsored** — SetPay signs the exact-scheme payment naming the facilitator as fee payer; the facilitator verifies the nine MUST rules, co-signs as sponsor, submits, and waits for finalization. The buyer pays the price, never the gas.
+5. **Audit trail** — every decision (paid or refused) becomes a hash-chained JSONL entry. After settlement the chain head is anchored on-chain as a transfer-with-memo (`setpay-audit/v1:<seq>:<headHash>`). Anyone can recompute the chain and check it against the anchor on CCDScan.
+6. **Cross-chain accountability** — SetPay's Ethereum operational key is bound to agent 1968 in CIS-8 (`<12801,0>`, `ethereum-personal-sign` proof), so the same operator is accountable on both chains.
+
+## Demo
+
+`node scripts/demo.mjs` runs the whole loop against a local seller (Registry Data Seller, token 1975):
+
+- buys a registry report for 1 CCD → paid, sponsored, finalized, audit-anchored;
+- a 5 CCD premium price → refused (over the 2 CCD ceiling);
+- a rogue payee presenting the seller's badge → refused (badge binding fails).
+
+`node scripts/verify-demo.mjs` recomputes the audit chain and reads the anchor memo back from chain.
+
+SetPay also works against other teams' surfaces: it filed a paid report into harsh1900h's Accountable Report Inbox (201 accepted, report 24, tx `7f197ca983ce5567a60200e9a03c4f9f92eced4250ab9e4e7813a01dfa1a2b0e`), and is onboarded as an OpenTab buyer (token 1977) for tab-based metered payments.
 
 ## Concordium components used
 
-- Agent Registry (CIS-8004) + Verified by Concordium badge
-- CIS-8 external key registry (EVM address link)
-- x402 payments (Exact scheme, CCD) with sponsored transactions (Protocol 10)
-- Agent Registry MCP server (official) for card building, registration payloads, and badge verification
-- Concordium ID (testnet identity provider) for account creation
+- Concordium ID (testnet identity provider, headless issuance) + Verify & Access eligibility flow (OpenTab consent)
+- Agent Registry CIS-8004 + Verified by Concordium badge (CIS-2)
+- CIS-8 external key registry (EVM key link + OpenTab session key)
+- x402 Exact scheme for CCD (`@x402/concordium`) with sponsored transactions (Protocol 10 V1)
+- Agent Registry MCP server (official) for card building, registration payloads, badge verification
+- Transfer-with-memo audit anchoring
 
-## Proofs (testnet)
+## Honest limits
 
-Filled in as the build lands — see `PROOFS.md`.
+- The testnet badge proves testnet account ownership and card integrity — **not** real-world KYC. Identities here come from the testnet Test IDP. A mainnet deployment must use mainnet identity verification (real identity providers) before the badge means anything about a real person.
+- The facilitator and seller in the demo are self-hosted by the same operator (three accounts, one test identity). The payment, sponsorship, badge checks and audit anchor are real testnet transactions; a production deployment separates these roles across operators.
+- Guardrail policy is code-level (`src/guardrails.mjs`); the owner approves limits by configuration, not by an on-chain policy contract. OpenTab lines are the on-chain enforcement path and are the next integration step.
+
+## Path to production
+
+1. Mainnet identity verification for owners; badge then binds a verified person to the agent (the Article 12 accountability chain).
+2. OpenTab credit lines as the on-chain spending envelope (line limit, per-seller caps, cycle settlement), with SetPay guardrails as the agent-side policy mirror.
+3. Hosted facilitator + seller onboarding so third-party agents can sell data to SetPay buyers; PLT stablecoin pricing (EURR/USDR) next to CCD.
+4. Audit anchoring batched per cycle with public verification tooling (recompute chain → check anchor → check payment txs).
 
 ## Run it
 
 ```bash
 npm install
-node scripts/create-account-v2.mjs   # testnet identity + account + faucet (idempotent)
-node scripts/register-agent.mjs      # Agent Registry registration + badge round 2
-node scripts/pay-demo.mjs            # x402 payment demo + audit anchor
+node scripts/create-account-v2.mjs    # testnet identity + account + faucet (idempotent)
+node scripts/register-agent.mjs       # Agent Registry registration + badge card
+node scripts/pin-card-hash.mjs        # pin card hash, verify badge
+node scripts/create-extra-accounts.mjs # seller + facilitator accounts
+node scripts/register-seller.mjs      # seller agent registration (REGISTER=1, then PIN=1)
+node scripts/demo.mjs                 # x402 demo: pay, refuse, refuse, anchor
+node scripts/verify-demo.mjs          # recompute audit chain, read anchor back
+node scripts/cis8-link.mjs            # bind the EVM key in CIS-8
 ```
 
-Secrets (seed, keys) live outside the repo and are never committed.
+Secrets (seed, keys) live outside the repo (chmod 600) and are never committed or printed.
+
+## Proofs
+
+See [PROOFS.md](PROOFS.md) — every transaction hash, badge, and verification result, all checkable on CCDScan.

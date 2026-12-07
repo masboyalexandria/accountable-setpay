@@ -16,7 +16,7 @@ import {
 import { ConcordiumGRPCNodeClient, credentials } from "web-sdk9/nodejs";
 
 const WALLET_FILE = "/home/hatch/workspace/frantic-and-agents/concordium-testnet-wallet.json";
-const CARD_URL = "https://raw.githubusercontent.com/masboyalexandria/accountable-setpay/main/agent-card.json";
+const CARD_URL = "https://masboyalexandria.github.io/accountable-setpay/agent-card.json";
 const CARD_PATH = new URL("../agent-card.json", import.meta.url).pathname;
 
 const wallet = JSON.parse(readFileSync(WALLET_FILE, "utf8"));

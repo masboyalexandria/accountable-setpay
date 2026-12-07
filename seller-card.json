@@ -1,0 +1,63 @@
+{
+  "name": "Registry Data Seller",
+  "description": "Registry Data Seller is a Concordium testnet data agent. It sells Agent Registry verification reports over x402: one CCD per report, settled as a sponsored transaction so the buyer never pays gas. Buyers can verify this seller's CIS-8004 badge before paying.",
+  "url": "https://masboyalexandria.github.io/accountable-setpay/seller-card.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "registry-report",
+      "name": "Agent registry report",
+      "description": "Returns a verification report for a CIS-8004 agent token (owner, status, card hash) for 1 CCD over x402.",
+      "tags": [
+        "data",
+        "x402",
+        "agent-registry"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": null,
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:371Mi8ZBqgefYXAv9gYNgRfB97LyfkNy1jzFkgT6VT6LYM2WVy"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:371Mi8ZBqgefYXAv9gYNgRfB97LyfkNy1jzFkgT6VT6LYM2WVy",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/371Mi8ZBqgefYXAv9gYNgRfB97LyfkNy1jzFkgT6VT6LYM2WVy",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "Mas Boy",
+    "url": "https://github.com/masboyalexandria/accountable-setpay"
+  },
+  "documentationUrl": "https://github.com/masboyalexandria/accountable-setpay"
+}

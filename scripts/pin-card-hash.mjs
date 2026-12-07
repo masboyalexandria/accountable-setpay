@@ -9,7 +9,7 @@ import {
 import { ConcordiumGRPCNodeClient, credentials } from "web-sdk9/nodejs";
 
 const WALLET_FILE = "/home/hatch/workspace/frantic-and-agents/concordium-testnet-wallet.json";
-const CARD_URL = "https://raw.githubusercontent.com/masboyalexandria/accountable-setpay/main/agent-card.json";
+const CARD_URL = "https://masboyalexandria.github.io/accountable-setpay/agent-card.json";
 const wallet = JSON.parse(readFileSync(WALLET_FILE, "utf8"));
 const saveWallet = () => { writeFileSync(WALLET_FILE, JSON.stringify(wallet, null, 1)); chmodSync(WALLET_FILE, 0o600); };
 
@@ -24,9 +24,15 @@ async function mcp(name, args) {
 }
 
 // Hash the bytes actually served at the URL (what verifiers will see).
-const served = Buffer.from(await (await fetch(CARD_URL)).arrayBuffer());
-const servedHash = createHash("sha256").update(served).digest("hex");
-console.log("served card sha256:", servedHash, "| expected:", wallet.cardHashRound2);
+let servedHash = null;
+for (let i = 0; i < 10; i++) {
+  const served = Buffer.from(await (await fetch(CARD_URL, { cache: "no-store" })).arrayBuffer());
+  servedHash = createHash("sha256").update(served).digest("hex");
+  console.log(`attempt ${i}: served card sha256:`, servedHash);
+  if (servedHash === wallet.cardHashRound2) break;
+  await new Promise((r) => setTimeout(r, 15000));
+}
+console.log("expected:", wallet.cardHashRound2);
 if (servedHash !== wallet.cardHashRound2) throw new Error("served card hash mismatch — push not live yet?");
 
 const client = new ConcordiumGRPCNodeClient("grpc.testnet.concordium.com", 20000, credentials.createSsl(), { timeout: 30000 });

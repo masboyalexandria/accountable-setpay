@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-07T15:18:32.845Z",
+  "verifiedAt": "2026-12-07T15:18:46.376Z",
   "auditChain": {
     "ok": true,
     "head": "98a470b97e2726b67e5136c0e07b5e5fad1ed4db35969bf73644f7553812ba00",
@@ -29,7 +29,7 @@
     }
   ],
   "anchorTx": "01d9415b7c1d45b0eb76f2faae9c663ef2930fe3321a22206e46ca9c52d27e04",
-  "anchorMemoOnChain": null,
-  "anchorMemoMatchesAudit": false,
+  "anchorMemoOnChain": "setpay-audit/v1:1:3c6002fffef1fb7b3ad428158de2060114a1cb6966c2c3f6eaf720e7cb63338c",
+  "anchorMemoMatchesAudit": true,
   "paymentTx": "7d47e788ef9435323b2dd70c41d4e5ba6bfac0b27700a15dd1776965951804a7"
 }

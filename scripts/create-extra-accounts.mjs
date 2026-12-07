@@ -59,4 +59,5 @@ async function ensureAccount(field, credNumber) {
 
 await ensureAccount("sellerAddress", 1);
 await ensureAccount("facilitatorAddress", 2);
+await ensureAccount("opentabWalletAddress", 3);
 console.log("DONE");

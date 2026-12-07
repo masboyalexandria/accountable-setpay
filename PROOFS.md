@@ -35,10 +35,11 @@ Run: `node scripts/demo.mjs` · Verify: `node scripts/verify-demo.mjs` · Machin
    - Payment tx: `7d47e788ef9435323b2dd70c41d4e5ba6bfac0b27700a15dd1776965951804a7` (sponsored — buyer cost 0, facilitator paid the fee)
    - Audit anchor tx: `01d9415b7c1d45b0eb76f2faae9c663ef2930fe3321a22206e46ca9c52d27e04`
    - Anchor memo (read back on-chain): `setpay-audit/v1:1:3c6002fffef1fb7b3ad428158de2060114a1cb6966c2c3f6eaf720e7cb63338c`
+   - Latest run: payment tx `d497cbfe47d79c662ee95e2855bc4a6a4e011027b48a8b97bb9fd0138963b514`, anchor tx `7c0e0b08d52632f468f8cde5da5ccf912cc10f2195edd7fb3f0927ddd732a35f`, memo `setpay-audit/v1:7:fef7d165ab8f0bdab09ad272c00a6bdf2ceb7d085a7bcbdedc27c3d3ab75ca33` (matches on-chain read-back)
 2. **Refused**: premium report priced 5 CCD — exceeds the 2 CCD per-call ceiling. No payment sent.
 3. **Refused**: rogue report whose payTo is not the badge owner — counterparty badge binding failed. No payment sent.
 
-Audit chain (`audit-log.jsonl`): 3 entries, head `98a470b97e2726b67e5136c0e07b5e5fad1ed4db35969bf73644f7553812ba00`, chain verification **ok**.
+Audit chain (`audit-log.jsonl`): 9 entries after three demo runs, head `0b7cf98d215f57053617f7cf3fb717dbba9c3713d83b1827121da24031af23d3`, chain verification **ok**.
 
 ## Community proof — harsh1900h Accountable Report Inbox
 

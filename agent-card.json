@@ -1,7 +1,7 @@
 {
   "name": "Accountable SetPay",
   "description": "Accountable SetPay is a guardrailed payment agent on Concordium testnet. It pays other agents and APIs over x402 with sponsored transactions, verifies counterparty badges through the Agent Registry before paying, and writes a hash-chained audit record for every payment so each transfer can be traced back to an accountable owner (EU AI Act Article 12 style record-keeping). Guardrails: daily spend cap, payee allowlist, approved-ceiling payments, and a kill switch.",
-  "url": "https://raw.githubusercontent.com/masboyalexandria/accountable-setpay/main/agent-card.json",
+  "url": "https://masboyalexandria.github.io/accountable-setpay/agent-card.json",
   "version": "1.0.0",
   "defaultInputModes": [
     "text/markdown",

@@ -1,9 +1,57 @@
 # Proofs — Accountable SetPay (Concordium testnet)
 
-- Agent account: `3rNpVQmdd3LPC7gTtwVbYsfyrNdewHeDiFaPkEsWxJU1hNczat`
-  - Explorer: https://testnet.ccdscan.io/accounts/3rNpVQmdd3LPC7gTtwVbYsfyrNdewHeDiFaPkEsWxJU1hNczat
-- Account creation (credential deployment) tx: `aa1ddaa6840ff42df14c1e5f68d59b3966e212868f7b34c3212e42b9499456d5`
-- Faucet: 20,000 CCD (wallet-proxy testnetGTUDrop)
-- Agent Registry registration tx: `843d1b5f9a77fdaf705558946a8d6c08215fcc7fc1fa78e736a0f42291dfe576`
-- Agent token_id: `1968` · Badge (CIS-2 token address): `JyP9XD4gf99MFSvGtoSGg` · Status: Active
-- Agent Card: https://raw.githubusercontent.com/masboyalexandria/accountable-setpay/main/agent-card.json
+All transactions below are finalized on Concordium testnet. Explorer base:
+https://testnet.ccdscan.io (transaction pages: `/transactions/<hash>`).
+
+## Accounts (one testnet identity, three accounts)
+
+| Role | Account | Creation tx | Balance |
+|---|---|---|---|
+| Buyer / owner (SetPay) | `3rNpVQmdd3LPC7gTtwVbYsfyrNdewHeDiFaPkEsWxJU1hNczat` | `aa1ddaa6840ff42df14c1e5f68d59b3966e212868f7b34c3212e42b9499456d5` | 20,000 CCD (faucet) |
+| Seller (Registry Data Seller) | `371Mi8ZBqgefYXAv9gYNgRfB97LyfkNy1jzFkgT6VT6LYM2WVy` | `a116a6c97bbb18beccbf181d6692eea24afec8d533a163e45edcc98d3487c33d` | 20,000 CCD (faucet) |
+| Facilitator sponsor | `4kfKy2safSTqq31trnWjfuVjD6QhKV4GJo8UqEyDPDrq1Wy4g5` | `6184f66a29b1bb8fa7da3febeb65ecc1a47efe16d2c589ae00dede845b1e7da7` | 20,000 CCD (faucet) |
+
+Buyer account explorer: https://testnet.ccdscan.io/accounts/3rNpVQmdd3LPC7gTtwVbYsfyrNdewHeDiFaPkEsWxJU1hNczat
+
+## Agent Registry (CIS-8004 `<12802,0>`)
+
+- **Accountable SetPay**: token_id `1968`, badge `JyP9XD4gf99MFSvGtoSGg`, status Active
+  - Register tx: `843d1b5f9a77fdaf705558946a8d6c08215fcc7fc1fa78e736a0f42291dfe576`
+  - Card pin (setAgentURI) tx: `54ce7514179eddb806c0c1744f05de924a5b7442151dee9928ac5e60a979fdba`
+  - Agent Card: https://masboyalexandria.github.io/accountable-setpay/agent-card.json
+  - Card SHA-256: `6f42d253a820c853d90b1b92c513d9632e6db6e95135b0ec313d95de0ef80219`
+  - `check_badge`: **badge_valid true** (all 14 checks true, verified 7 Dec 2026)
+- **Registry Data Seller**: token_id `1975`, badge `JyP9XLj4BKdr4KajxV3yS`, status Active
+  - Register tx: `33f931ffcb05ce9b57d7513ee36f03d87c0b481fbe50ce3484241c8ee6a013b5`
+  - Card pin tx: `8fe0727076400b6d36fbac3c61dee107eebeeb765cc6f23b1ac301af3384b460`
+  - Agent Card: https://masboyalexandria.github.io/accountable-setpay/seller-card.json
+  - `check_badge`: **badge_valid true**
+
+## x402 demo (badge-verified payment + guardrails + audit anchor)
+
+Run: `node scripts/demo.mjs` · Verify: `node scripts/verify-demo.mjs` · Machine-readable: `demo-proof.json`
+
+1. **Paid**: SetPay bought a registry report for token 1968 (1 CCD) from the seller.
+   - Payment tx: `7d47e788ef9435323b2dd70c41d4e5ba6bfac0b27700a15dd1776965951804a7` (sponsored — buyer cost 0, facilitator paid the fee)
+   - Audit anchor tx: `01d9415b7c1d45b0eb76f2faae9c663ef2930fe3321a22206e46ca9c52d27e04`
+   - Anchor memo (read back on-chain): `setpay-audit/v1:1:3c6002fffef1fb7b3ad428158de2060114a1cb6966c2c3f6eaf720e7cb63338c`
+2. **Refused**: premium report priced 5 CCD — exceeds the 2 CCD per-call ceiling. No payment sent.
+3. **Refused**: rogue report whose payTo is not the badge owner — counterparty badge binding failed. No payment sent.
+
+Audit chain (`audit-log.jsonl`): 3 entries, head `98a470b97e2726b67e5136c0e07b5e5fad1ed4db35969bf73644f7553812ba00`, chain verification **ok**.
+
+## Community proof — harsh1900h Accountable Report Inbox
+
+SetPay filed a real report through the paid x402 inbox route (project `demo`):
+
+- Result: **201 report accepted**, reportId `24`, fee 100 CCD (new-owner tier, refundable when valid)
+- Payment tx: `7f197ca983ce5567a60200e9a03c4f9f92eced4250ab9e4e7813a01dfa1a2b0e`
+- Explorer: https://ccdexplorer.io/testnet/transaction/7f197ca983ce5567a60200e9a03c4f9f92eced4250ab9e4e7813a01dfa1a2b0e
+- Report: a docs-gap finding — `docs/AGENTS.md` step 2 only documents the browser-wallet badge claim; the headless MCP registration route also works (this agent used it).
+
+## CIS-8 external key link
+
+- EVM operational key `0x723C179BF1359e484ACf6E624837673cBa37F247` linked to the buyer account in CIS-8 `<12801,0>` (namespace `eip155:1`, proof `ethereum-personal-sign`), and agent 1968 bound to it via `setExternalReference`.
+- CIS-8 register tx: `b8d512a6514ff65ecdda576c4792b68cbec47f2257da87a29e562cff452556a8`
+- setExternalReference tx: `55a99ad9918186a6d35ef74fc6a83d52a646ea24aa2b0a2579258558838ec565`
+- Verified: `owner_of_key` → buyer account; `agent_by_external_reference` → token 1968 (`JyP9XD4gf99MFSvGtoSGg`). Run: `node scripts/cis8-link.mjs`.

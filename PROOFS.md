@@ -56,3 +56,17 @@ SetPay filed a real report through the paid x402 inbox route (project `demo`):
 - CIS-8 register tx: `b8d512a6514ff65ecdda576c4792b68cbec47f2257da87a29e562cff452556a8`
 - setExternalReference tx: `55a99ad9918186a6d35ef74fc6a83d52a646ea24aa2b0a2579258558838ec565`
 - Verified: `owner_of_key` → buyer account; `agent_by_external_reference` → token 1968 (`JyP9XD4gf99MFSvGtoSGg`). Run: `node scripts/cis8-link.mjs`.
+
+## OpenTab buyer onboarding (OoJae peer test)
+
+SetPay onboarded as an OpenTab buyer with `opentab init --role buyer` (headless, key-file mode):
+
+- Buyer agent token `1977`, badge `JyP9XNv23Ndhia4ER95si` (badge_valid true)
+- Owner `31CTHgAnQAfef8WeVDgpNVYhcRoEtdmMGUjSUn3nmZGuVrcVtT`, agentWallet `2zUNh8EMPhVzUMd1E64wS91EocFKMEZsxZvCDdXySny9zU2PWU`
+- Register tx `749f7ce87a1ba55868ede5146f8fb800acef39e1e68c7edbc3103fc5c29eeb6c`; setAgentWallet tx `474315c003bf7d2bec337dc02cc2ec669249a1d18797171adcb404bac006e88b`; CIS-8 session-key tx `cc4aed18c8cda9a3c3a900cd09bf5e1276e457052e596e08049d358f9ffabb6e`; badge pin tx `7539de3798fbe4c6f42d7a7c5b114d69f2afc765f3fa1f8b2cb63dbc5d257e73`
+- Consent link: https://app.useopentab.com/line/1977 (100 CCD line, 25 CCD/seller, 1-day cycles, 30 days)
+- Line consent is implemented headlessly (terms → attestor verification request → verifiable presentation → attest → sponsored openLine). At submission time the upstream Concordium verification service returns HTTP 500 on request creation (attestor answers 502 upstream_unavailable; health endpoint reports ok), so the line is not yet open. The tab receipt chain follows once the upstream recovers.
+
+## Demo video
+
+https://github.com/masboyalexandria/accountable-setpay/releases/download/demo-v1/accountable-setpay-demo.mp4 (2m08s)

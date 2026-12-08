@@ -1,0 +1,111 @@
+{
+  "buyerToken": "2003",
+  "sellerToken": "2005",
+  "lineId": "8",
+  "consent": {
+    "termsHash": "62334deed2d62195d30da59731ea15811af3ec446de6a23c475e9eec661923cc",
+    "vraTx": "e5ba38ab1d3fef9335db2b706ede9f6c077629ce57b24d7e08bd6eb427eccbbc",
+    "vaaTx": "03ee235f33159b419d0b01d957ad34f15dde06a9d0fbe61845ee33cfb055f509",
+    "auditRecordId": "opentab-583ae278-e231-4642-a383-feaf19a00ae2",
+    "ci": false,
+    "tier": 0,
+    "openLineTx": "804dacd1b765275f7ce2117686cfa8472f1b81095e99f3ce4b96cb53dc9fded2"
+  },
+  "handshake": {
+    "exchanges": [
+      {
+        "url": "http://127.0.0.1:41139/.well-known/ccd-tab/handshake",
+        "status": 200,
+        "responseBody": "{\"accept\":{\"agreement\":\"4343442d5441422f76312f7461624221332d34e1694168c2a0c0b3fd0f273809612cb13d000d5c2e00e85f50f79608330000000000000000000000000000080000000000000008d5070000000000001507a7b6221dc973fc2adc60b78328c31ff31e28e6454c85c544fa84327ff44740420f000000000060ea000000000000701700000000000004007545b7a7222e2d95885d44045aac047760a50429f16c6064de9288f6c63efdf2ca29b0cae5d89997816b819d7f279711728a3595b8d1f62540ee201b5452ecd48a6d95d45e52f64779c125335d85b280098c49ae71ef8f713db8cc377dc1708b80685d69349864a5f2d27655a2010000\",\"helloHash\":\"2ff74064429a2d6a5067c048a2d4a6ca0ea32770f1cba76a46ff1cbfe797f3fe\",\"iat\":1796729580,\"sellerSig\":\"9fa086de0d7ca2ccb17d96dcce61494b00d2a9800535d25811f9bd00214d4bf80da6b5aee5cdccaa4f34b39b829b2a50fe67500fe6e6fa46479364ece369c301\"},\"sig\":\"6a955dead38b284505cdb0ae5b02ef6f07389821fa899cbbafa20ae370ee8dff1c739f587417c5f07ef4758c5e34b0daac6c59fd932164e4d3ef6bef8fccd30a\"}"
+      }
+    ],
+    "agreementHash": "601f0b05a96f99223e502a63fd73b54f49a415d45d813ebc864d7840ad108a42"
+  },
+  "openTabTx": "f9c39e6ae0b32f5594baab2166d7fed29fea68daf4a1f0e3ff9fbfe691c53f8b",
+  "tabId": "68",
+  "calls": 8,
+  "priceMicroCcd": "1000",
+  "entries": [
+    {
+      "lane": 0,
+      "seq": "1",
+      "charged": "1000",
+      "chargedCumulative": "1000",
+      "voucherHash": "f30115591ca6e81866438f9dc7be95f0fcce76eea1e8090bbfa0073d3aef3b5b",
+      "receiptHash": "fac9af92feec0214f0bfb18136795a7d685ad96da08086e9571ca5c3bc8f29e6",
+      "responseHash": "f15806c7ba585dd250370075f0f7a626c9d4fb106ca2ff5fae8ee92c70ebe813"
+    },
+    {
+      "lane": 0,
+      "seq": "2",
+      "charged": "1000",
+      "chargedCumulative": "2000",
+      "voucherHash": "cea83c9ab2f4fa9d958b1ad449ab8ea557f1478b8ea268a1961b31826869ea25",
+      "receiptHash": "3e3176261db6c7911d3b16bdd7f685125705a21e4f3962048d4b1f6e77555998",
+      "responseHash": "dfd682085f1ee313cf96cf6fe66deed7f0aabc54a2f59361cd202e74ff9e6464"
+    },
+    {
+      "lane": 0,
+      "seq": "3",
+      "charged": "1000",
+      "chargedCumulative": "3000",
+      "voucherHash": "47d515da7a7a5999f4462778d063cdd655de1169066bbfa3cfdc687c7c09a2bb",
+      "receiptHash": "688b3f60b0433fdb121f12881bce9b0866e0a37fd12a972f39b0e1663db6958b",
+      "responseHash": "e316e247ee014179e0c57e8fe18452e037d7a20b28a04af01eab227a9fc0243e"
+    },
+    {
+      "lane": 0,
+      "seq": "4",
+      "charged": "1000",
+      "chargedCumulative": "4000",
+      "voucherHash": "ac5845096930570b6c4161aa5b76f9cf0e41fbce972b4e6c9ee0234c0200ac6c",
+      "receiptHash": "c4d123e5092b3b6951cb920d05c9e49121ed51e90f2ad2fcaffa5bee724cc2a5",
+      "responseHash": "9ccac81813c94049db7e92c1e2ef929f83e32dbd34a4d7ded2721e67e801b95d"
+    },
+    {
+      "lane": 0,
+      "seq": "5",
+      "charged": "1000",
+      "chargedCumulative": "5000",
+      "voucherHash": "650151f15192542752dcfb756e52fdb8917a32ba8e2048d513ffd0b3f0f07ace",
+      "receiptHash": "cfabad4610af97dece81f2842020775e0c0e0b5ec19290a2b525bd3d76b5a7e5",
+      "responseHash": "60bc15dabceb06e4249776d5f1b12ef9487cbe06cff0f24178c2beec676395e9"
+    },
+    {
+      "lane": 0,
+      "seq": "6",
+      "charged": "1000",
+      "chargedCumulative": "6000",
+      "voucherHash": "22f926d75d6cfb71d2ded2c8ad8606ffab16ed594dde5ffb3e73d3cd2ae0c3e3",
+      "receiptHash": "498ff28eb23c478c25e7cdb04da3bf88cc4301dc18bddb9d91d233861c9df09e",
+      "responseHash": "d4c684d4b099728119e58f4d1c7f13c630178b91237a4600c03b7b74e6b29478"
+    },
+    {
+      "lane": 0,
+      "seq": "7",
+      "charged": "1000",
+      "chargedCumulative": "7000",
+      "voucherHash": "1fa4ee5264e406af2502cb53dffebd3f7a08e766f5695eeb869ee18b3f734e9c",
+      "receiptHash": "6d7ea289b266556c94a5dc3cb76cbfdb85316ef1530d915746740a5a6a08f8be",
+      "responseHash": "679b82c6d1e7affd156ed12491a861353acd6cf76e41bfe23f40d4ed6f56526a"
+    },
+    {
+      "lane": 0,
+      "seq": "8",
+      "charged": "1000",
+      "chargedCumulative": "8000",
+      "voucherHash": "39d0290c97e8d521e092072769b3b749ee17befaea437c9271dc3e33e64a2994",
+      "receiptHash": "bd636fea6e891ec6474142a6b832999ac6d50978184a1d6212bf32990efe6f9f",
+      "responseHash": "253c6586507c17821fdf3ecc587420e7412f481f5b4bc82945d58a6e720fe5d2"
+    }
+  ],
+  "settlement": {
+    "cycle": 0,
+    "amount": "8000",
+    "acked": true,
+    "txHash": "61a8a5eda793d1718bf0156c670eacede8db97a0851f6f9034927396e7a47b12"
+  },
+  "closeTabTx": "144b45fb9c6a0c4a2c7ba19b263f6440c75dcb72314b911991ca08ccc9de85ad",
+  "receiptLog": "/home/hatch/workspace/concordium-trusted-agents/receipt-log.json",
+  "at": "2026-12-08T11:33:26.909Z"
+}

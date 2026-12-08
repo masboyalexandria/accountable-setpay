@@ -65,7 +65,35 @@ SetPay onboarded as an OpenTab buyer with `opentab init --role buyer` (headless,
 - Owner `31CTHgAnQAfef8WeVDgpNVYhcRoEtdmMGUjSUn3nmZGuVrcVtT`, agentWallet `2zUNh8EMPhVzUMd1E64wS91EocFKMEZsxZvCDdXySny9zU2PWU`
 - Register tx `749f7ce87a1ba55868ede5146f8fb800acef39e1e68c7edbc3103fc5c29eeb6c`; setAgentWallet tx `474315c003bf7d2bec337dc02cc2ec669249a1d18797171adcb404bac006e88b`; CIS-8 session-key tx `cc4aed18c8cda9a3c3a900cd09bf5e1276e457052e596e08049d358f9ffabb6e`; badge pin tx `7539de3798fbe4c6f42d7a7c5b114d69f2afc765f3fa1f8b2cb63dbc5d257e73`
 - Consent link: https://app.useopentab.com/line/1977 (100 CCD line, 25 CCD/seller, 1-day cycles, 30 days)
-- Line consent is implemented headlessly (terms → attestor verification request → verifiable presentation → attest → sponsored openLine). At submission time the upstream Concordium verification service returns HTTP 500 on request creation (attestor answers 502 upstream_unavailable; health endpoint reports ok), so the line is not yet open. The tab receipt chain follows once the upstream recovers.
+- Buyer 1977's identity was issued without `idDocExpiresAt`, so it can never prove the T0 statement. It was superseded by buyer token `2003` (identity with complete attributes; badge `JyP9XsNYG3bqHpEb18WB6`, owner `3DZV7buRpzrhrnMWkdqh7tNYw7t75d3CPXbXiydHKuqPaDsXYU`, wallet `4n53yoK44U4dSWW8gxo3ssCjEXMtdrbKC1CVGY6F9nW6UkDAmQ`). Seller token `2005` (badge `JyP9XuZW86bgx4iAXGEYb`, wallet `371Mi8ZBqgefYXAv9gYNgRfB97LyfkNy1jzFkgT6VT6LYM2WVy`) is bureau-registered with a 5 CCD max tab.
+
+## OpenTab consent + receipt chain (completed 8 Dec 2026)
+
+Headless consent (terms → attestor verification request → verifiable presentation → attest → sponsored openLine), production attestor, tier T0:
+
+- CCDVRA anchor (vraTx): `e5ba38ab1d3fef9335db2b706ede9f6c077629ce57b24d7e08bd6eb427eccbbc`
+- CCDVAA anchor (vaaTx): `03ee235f33159b419d0b01d957ad34f15dde06a9d0fbe61845ee33cfb055f509`
+- Audit record: `opentab-583ae278-e231-4642-a383-feaf19a00ae2`
+- openLine tx: `804dacd1b765275f7ce2117686cfa8472f1b81095e99f3ce4b96cb53dc9fded2` → **line 8** (100 CCD line, 25 CCD/seller, T0, production attestor)
+- Terms hash: `62334deed2d62195d30da59731ea15811af3ec446de6a23c475e9eec661923cc`
+- Machine-readable: `opentab-consent-proof.json`
+
+Receipt chain — buyer 2003 bought 8 metered calls (`GET /v1/quote`, 1000 microCCD each) from seller 2005's tab-gate, settled, closed:
+
+- openTab tx: `f9c39e6ae0b32f5594baab2166d7fed29fea68daf4a1f0e3ff9fbfe691c53f8b` → **tab 68** (agreement hash `601f0b05a96f99223e502a63fd73b54f49a415d45d813ebc864d7840ad108a42`)
+- Settlement tx: `61a8a5eda793d1718bf0156c670eacede8db97a0851f6f9034927396e7a47b12` (cycle 0, 0.008 CCD, acked)
+- closeTab tx: `144b45fb9c6a0c4a2c7ba19b263f6440c75dcb72314b911991ca08ccc9de85ad`
+- Receipt entry hashes (lane 0, seq 1–8): `fac9af92…`, `3e317626…`, `688b3f60…`, `c4d123e5…`, `cfabad46…`, `498ff28e…`, `6d7ea289…`, `bd636fea…` (full hashes in `receipt-chain.json`)
+- Machine-readable: `receipt-chain.json`, `receipt-log.json` (opentab-receipts/v1)
+
+Independent verification (OpenTab verify kit, all PASS):
+
+```sh
+npx @useopentab/cli verify tx 804dacd1b765275f7ce2117686cfa8472f1b81095e99f3ce4b96cb53dc9fded2
+npx @useopentab/cli verify tab 68 --tx f9c39e6ae0b32f5594baab2166d7fed29fea68daf4a1f0e3ff9fbfe691c53f8b --settlement 61a8a5eda793d1718bf0156c670eacede8db97a0851f6f9034927396e7a47b12
+npx @useopentab/cli verify settlement 61a8a5eda793d1718bf0156c670eacede8db97a0851f6f9034927396e7a47b12
+npx @useopentab/cli verify receipts receipt-log.json
+```
 
 ## Demo video
 

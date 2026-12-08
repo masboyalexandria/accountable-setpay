@@ -1,0 +1,13 @@
+{
+  "buyerToken": "2003",
+  "owner": "3DZV7buRpzrhrnMWkdqh7tNYw7t75d3CPXbXiydHKuqPaDsXYU",
+  "termsHash": "62334deed2d62195d30da59731ea15811af3ec446de6a23c475e9eec661923cc",
+  "vraTx": "e5ba38ab1d3fef9335db2b706ede9f6c077629ce57b24d7e08bd6eb427eccbbc",
+  "vaaTx": "03ee235f33159b419d0b01d957ad34f15dde06a9d0fbe61845ee33cfb055f509",
+  "auditRecordId": "opentab-583ae278-e231-4642-a383-feaf19a00ae2",
+  "attestorKey": "4caeea7eb2e36885794559ab50a91d28b5a3c7454ed680b40f6ba8a2a6fbca49",
+  "ci": false,
+  "tier": 0,
+  "openLineTx": "804dacd1b765275f7ce2117686cfa8472f1b81095e99f3ce4b96cb53dc9fded2",
+  "at": "2026-12-08T11:31:20.815Z"
+}

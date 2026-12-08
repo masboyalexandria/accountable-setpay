@@ -11,7 +11,7 @@ https://testnet.ccdscan.io (transaction pages: `/transactions/<hash>`).
 | Seller (Registry Data Seller) | `371Mi8ZBqgefYXAv9gYNgRfB97LyfkNy1jzFkgT6VT6LYM2WVy` | `a116a6c97bbb18beccbf181d6692eea24afec8d533a163e45edcc98d3487c33d` | 20,000 CCD (faucet) |
 | Facilitator sponsor | `4kfKy2safSTqq31trnWjfuVjD6QhKV4GJo8UqEyDPDrq1Wy4g5` | `6184f66a29b1bb8fa7da3febeb65ecc1a47efe16d2c589ae00dede845b1e7da7` | 20,000 CCD (faucet) |
 
-Buyer account explorer: https://testnet.ccdscan.io/accounts/3rNpVQmdd3LPC7gTtwVbYsfyrNdewHeDiFaPkEsWxJU1hNczat
+Buyer account explorer: https://testnet.ccdscan.io/?dcount=1&dentity=account&daddress=3rNpVQmdd3LPC7gTtwVbYsfyrNdewHeDiFaPkEsWxJU1hNczat
 
 ## Agent Registry (CIS-8004 `<12802,0>`)
 

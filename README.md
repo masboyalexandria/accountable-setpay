@@ -4,7 +4,7 @@ A guardrailed payment agent on **Concordium testnet** that pays other agents and
 
 Built for the Encode Club **Concordium Trusted Agents Hackathon** (Checkpoint 2, Dec 2026).
 
-**First screen — the proof:** agent token `1968`, badge `JyP9XD4gf99MFSvGtoSGg` (badge_valid: true), a real sponsored x402 payment `d497cbfe47d79c662ee95e2855bc4a6a4e011027b48a8b97bbd0138963b514`, its on-chain audit anchor `7c0e0b08d52632f468f8cde5da5ccf912cc10f2195edd7fb3f0927ddd732a35f`. Full list in [PROOFS.md](PROOFS.md).
+**First screen — the proof:** agent token `1968`, badge `JyP9XD4gf99MFSvGtoSGg` (badge_valid: true), a real sponsored x402 payment `d497cbfe47d79c662ee95e2855bc4a6a4e011027b48a8b97bb9fd0138963b514`, its on-chain audit anchor `7c0e0b08d52632f468f8cde5da5ccf912cc10f2195edd7fb3f0927ddd732a35f`. Full list in [PROOFS.md](PROOFS.md).
 
 ## How it works
 

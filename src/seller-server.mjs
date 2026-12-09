@@ -67,12 +67,25 @@ export function buildSeller({ sellerAddress, sellerBadge, facilitatorAddress, fa
         res.writeHead(402, { "content-type": "application/json" });
         return res.end(JSON.stringify({ error: "payment invalid", reason: verify.invalidReason, message: verify.invalidMessage }));
       }
+      // Resolve the report BEFORE settling: an unknown token must never be
+      // charged. agent_of returns null for nonexistent token ids; settling
+      // first would take the buyer's CCD and then fail with no refund path.
+      let report;
+      try {
+        report = await agentOf(tokenId);
+      } catch (e) {
+        res.writeHead(502, { "content-type": "application/json" });
+        return res.end(JSON.stringify({ error: "registry lookup failed", message: String(e?.message ?? e) }));
+      }
+      if (!report || report.token_id == null) {
+        res.writeHead(404, { "content-type": "application/json" });
+        return res.end(JSON.stringify({ error: "unknown token", tokenId }));
+      }
       const settle = await facilitator.settle(payload, requirements);
       if (!settle.success) {
         res.writeHead(402, { "content-type": "application/json" });
         return res.end(JSON.stringify({ error: "settlement failed", reason: settle.errorReason, message: settle.errorMessage }));
       }
-      const report = await agentOf(tokenId);
       res.writeHead(200, { "content-type": "application/json", "PAYMENT-RESPONSE": b64(settle) });
       return res.end(JSON.stringify({
         report: {

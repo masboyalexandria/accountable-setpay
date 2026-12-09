@@ -25,11 +25,13 @@ Built for the Encode Club **Concordium Trusted Agents Hackathon** (Checkpoint 2,
 
 `node scripts/verify-demo.mjs` recomputes the audit chain and reads the anchor memo back from chain.
 
-SetPay also works against other teams' surfaces: it filed a paid report into harsh1900h's Accountable Report Inbox (201 accepted, report 24, tx `7f197ca983ce5567a60200e9a03c4f9f92eced4250ab9e4e7813a01dfa1a2b0e`), and is onboarded as an OpenTab buyer (token 1977) for tab-based metered payments.
+SetPay also works against other teams' surfaces: it filed a paid report into harsh1900h's Accountable Report Inbox (201 accepted, report 24, tx `7f197ca983ce5567a60200e9a03c4f9f92eced4250ab9e4e7813a01dfa1a2b0e`), and is onboarded as an OpenTab buyer (token 1977) for tab-based metered payments — the OpenTab line-consent step completed headlessly on 8 Dec 2026, with the consent proof and receipt chain verified on-chain (buyer token 2003, line 8, openLineTx `804dacd1b765275f7ce2117686cfa8472f1b81095e99f3ce4b96cb53dc9fded2`).
+
+**Peer testing performed (9 Dec 2026):** at vader's invitation we tested Earmark's judge surface (earmark-concordium.vercel.app/judge) with two promised tests. Sibling cumulative spend — **PASS**: against a 50,000 microCCD mandate cap with 1,000 already consumed, a 30,000 settle succeeded (consumed 31,000; tx `327010888b2167052788a120f336de707611d768347660c71d5fd293b384cd5b`, verified on ccdexplorer testnet, block 51,859,221) and a second 30,000 settle was blocked `BUDGET_EXHAUSTED` with 19,000 remaining — the cumulative cap holds, and chain mode also halts before signing. Retry idempotency — one real gap found: repeating an identical 5,000 settle double-charged (consumed 36,000→41,000, two distinct txs) because the shipped client sends no idempotency key; with a client-supplied `requestId` the server replays correctly (same tx, no second charge), so the fix is one client line. Over-cap singles (100,000 and 350,000) were blocked and an unapproved merchant was rejected. Results posted in Encode Club #general: https://discord.com/channels/705799923014041651/1557762021792157797/1580025130355130479
 
 ## Concordium components used
 
-- Concordium ID (testnet identity provider, headless issuance) + Verify & Access eligibility flow (OpenTab consent)
+- Concordium ID (testnet identity provider, headless issuance) + Verify & Access eligibility flow (OpenTab consent, completed 8 Dec 2026 and verified on-chain)
 - Agent Registry CIS-8004 + Verified by Concordium badge (CIS-2)
 - CIS-8 external key registry (EVM key link + OpenTab session key)
 - x402 Exact scheme for CCD (`@x402/concordium`) with sponsored transactions (Protocol 10 V1)
